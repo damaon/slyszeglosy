@@ -1,6 +1,6 @@
 // Runs the phonemizer (wymowa, through Pyodide) and the models (ONNX Runtime Web)
 // off the main thread. Messages in: {type: "load"} and {type: "speak", id, text,
-// model, voice, speed}; model is "v1" or "v2", and V2 is downloaded the first time it is asked for. Messages out: status, ready, sentence (with its audio, as soon as
+// model, voice, speed}; model is "v1", "v2" (the reader) or "v2g" (ten voices from Common Voice); V2 models are downloaded the first time they are asked for. Messages out: status, ready, sentence (with its audio, as soon as
 // it is made), done (with the whole clip), error (plain: true when the message is
 // meant for the reader as it is).
 
@@ -11,17 +11,18 @@ importScripts(PYODIDE + "pyodide.js", ORT + "ort.wasm.min.js");
 
 let pyodide, phonemize;
 
-// The two models share one phonemizer: build_assets.sh checks that they use the same symbols.
+// The models share one phonemizer: build_assets.sh checks that they use the same symbols.
 const MODELS = {
   v1: { file: "assets/model.onnx", config: "assets/config.json", label: "Ładowanie modelu" },
   v2: { file: "assets/model-v2.onnx", config: "assets/config-v2.json", label: "Ładowanie głosu V2" },
+  v2g: { file: "assets/model-v2-glosy.onnx", config: "assets/config-v2-glosy.json", label: "Ładowanie głosów V2" },
 };
 const loaded = {};  // model name -> promise of {session, config}
 
 const status = (text, progress) => postMessage({ type: "status", text, progress });
 
 // Bump when the files under assets/ change, so browsers fetch them again.
-const VERSION = "pl-4";
+const VERSION = "pl-5";
 
 // Downloaded files are kept in the browser's cache storage: a second visit starts without the network.
 async function download(url, label) {

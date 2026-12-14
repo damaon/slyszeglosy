@@ -1,0 +1,35 @@
+# Zdania do pomiarów głosu (scripts/eval_voice.py). Jedno zdanie w linii; '#' to komentarz.
+# Krótkie frazy i słowa, na których słychać było niedouczenie
+Rozumiesz?
+I co, łyso?
+Tak.
+No pewnie!
+Uwielbiał te pozycje.
+Naprawdę? Nie wierzę, to niesamowite!
+Dobranoc.
+Przepraszam, czy mogę o coś zapytać?
+# Głoski trudne dla wokodera: syczące, szumiące, zbitki
+Szczebrzeszyn słynie z chrząszcza, który brzmi w trzcinie.
+W źdźble trawy siedzi świerszcz i cicho ćwierka.
+Strzeż się przeciągów, bo się przeziębisz.
+Jeżyk zjeżył się, gdy zobaczył żabę w życie.
+Pszczoły zbierają nektar z kwiatów wrzosu.
+# Samogłoski nosowe, ł, y, r
+Mężczyzna wziął wąską łódkę i popłynął w górę rzeki.
+Ryba wyskoczyła z wody i znów zniknęła w głębinie.
+Ręka rękę myje, a noga nogę wspiera.
+# Liczby, daty, skróty
+Dzień dobry! Spotkanie zaczyna się o 15:30 w sali nr 4.
+Urodziła się 3 maja 1998 roku w Krakowie.
+Za bilet zapłaciłem 27 zł i 50 gr.
+Zadzwoń pod numer 600 123 456 po godzinie 18.
+# Pytania i wykrzyknienia
+Gdzie byłeś wczoraj wieczorem?
+Czy to już koniec?
+Uważaj, spadnie ci!
+# Dłuższe zdania
+Cześć! Fajnie, że jesteś, właśnie o tobie myślałam.
+Wczoraj wieczorem poszliśmy nad rzekę, a potem długo rozmawialiśmy o wszystkim i o niczym.
+Jeśli pogoda dopisze, w sobotę pojedziemy w góry, a w niedzielę odpoczniemy w domu.
+Najważniejsze, żebyś się nie poddawał, nawet kiedy wszystko idzie nie tak, jak planowałeś.
+Biblioteka miejska zaprasza na spotkanie autorskie z laureatką tegorocznej nagrody literackiej.

@@ -178,7 +178,7 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--text", help="Text of any length; it is read sentence by sentence")
     source.add_argument("--text-file", type=Path, help="Read the text from a file (UTF-8)")
-    parser.add_argument("--voice", help="A voice of the checkpoint (V1: F or M; V2: MC); default: its first voice")
+    parser.add_argument("--voice", help="A voice of the checkpoint (V1: F or M; V2: MC; V2 voices: agata … jola, e.g. zosia); default: its first voice")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--speed", type=float, default=1)
     parser.add_argument("--pitch-shift", type=float, default=0, help="Added to log F0 (0.058 is about one semitone)")

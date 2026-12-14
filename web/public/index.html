@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>słyszę głosy</title>
-<meta name="description" content="słyszę głosy: polski model syntezy mowy, 4,5 mln parametrów, trzy głosy, działa w przeglądarce.">
+<meta name="description" content="słyszę głosy: polski model syntezy mowy, 4,5 mln parametrów, 13 głosów, działa w przeglądarce.">
 <meta property="og:title" content="słyszę głosy">
-<meta property="og:description" content="Mały polski syntezator mowy z trzema głosami. Działa w całości w przeglądarce, tekst nie opuszcza urządzenia.">
+<meta property="og:description" content="Mały polski syntezator mowy z trzynastoma głosami. Działa w całości w przeglądarce, tekst nie opuszcza urządzenia.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:site_name" content="słyszę głosy">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="słyszę głosy: mały polski syntezator mowy, fala dźwięku i cytat z Reja „Iż Polacy nie gęsi, iż swój język mają”.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="słyszę głosy">
-<meta name="twitter:description" content="Mały polski syntezator mowy z trzema głosami. Działa w całości w przeglądarce, tekst nie opuszcza urządzenia.">
+<meta name="twitter:description" content="Mały polski syntezator mowy z trzynastoma głosami. Działa w całości w przeglądarce, tekst nie opuszcza urządzenia.">
 <meta name="twitter:image" content="https://slyszeglosy-demo.damaon.workers.dev/og.png">
 <link rel="canonical" href="https://slyszeglosy-demo.damaon.workers.dev/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171512'/%3E%3Cpath d='M8 13v6M12 9v14M16 12v8M20 7v18M24 13v6' stroke='%23f4efe6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -47,7 +47,7 @@
                      border-radius: 999px; padding: 5px 11px; cursor: pointer; }
   .examples button:hover { color: var(--ink); border-color: var(--muted); }
   .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
-  .voices { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+  .voices { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
   .voices label { padding: 7px 14px; font-size: 14px; cursor: pointer; color: var(--muted); }
   .voices input { position: absolute; opacity: 0; pointer-events: none; }
   .voices input:checked + span { color: var(--ink); font-weight: 600; }
@@ -92,7 +92,8 @@
   <header>
     <h1>słyszę głosy</h1>
     <p>Polski model syntezy mowy, <strong>4,5 mln parametrów</strong>, wytrenowany od zera. Dwa syntetyczne głosy
-       z wersji V1 i prawdziwy głos lektora z <strong>V2</strong>. Działa w całości w przeglądarce: nic, co wpiszesz,
+       z wersji V1, prawdziwy głos lektora z <strong>V2</strong> i dziesięć prawdziwych głosów kobiecych z Common Voice
+       douczonych na V2. Działa w całości w przeglądarce: nic, co wpiszesz,
        nie opuszcza Twojego urządzenia.</p>
   </header>
 
@@ -105,6 +106,18 @@ Iż Polacy nie gęsi, iż swój język mają.</textarea>
         <label title="V1, głos syntetyczny"><input type="radio" name="voice" value="v1:0" checked><span>Kobieta</span></label>
         <label title="V1, głos syntetyczny"><input type="radio" name="voice" value="v1:1"><span>Mężczyzna</span></label>
         <label title="V2, prawdziwy głos lektora (MC Speech); pobiera ok. 22 MB przy pierwszym użyciu"><input type="radio" name="voice" value="v2:0"><span>Lektor V2</span></label>
+      </div>
+      <div class="voices" role="radiogroup" aria-label="Głosy V2 z Common Voice">
+        <label title="V2, prawdziwy głos z Common Voice (CC0); pobiera ok. 22 MB przy pierwszym użyciu"><input type="radio" name="voice" value="v2g:0"><span>Agata</span></label>
+        <label title="V2, prawdziwy głos z Common Voice (CC0)"><input type="radio" name="voice" value="v2g:1"><span>Bogna</span></label>
+        <label title="V2, prawdziwy głos z Common Voice (CC0)"><input type="radio" name="voice" value="v2g:2"><span>Celina</span></label>
+        <label title="V2, prawdziwy głos z Common Voice (CC0)"><input type="radio" name="voice" value="v2g:3"><span>Daria</span></label>
+        <label title="V2, prawdziwy głos z Common Voice (CC0)"><input type="radio" name="voice" value="v2g:4"><span>Ewa</span></label>
+        <label title="V2, prawdziwy głos z Common Voice (CC0)"><input type="radio" name="voice" value="v2g:5"><span>Fela</span></label>
+        <label title="V2, prawdziwy głos z Common Voice (CC0)"><input type="radio" name="voice" value="v2g:6"><span>Gosia</span></label>
+        <label title="V2, prawdziwy głos z Common Voice (CC0)"><input type="radio" name="voice" value="v2g:7"><span>Zosia</span></label>
+        <label title="V2, prawdziwy głos z Common Voice (CC0)"><input type="radio" name="voice" value="v2g:8"><span>Iza</span></label>
+        <label title="V2, prawdziwy głos z Common Voice (CC0)"><input type="radio" name="voice" value="v2g:9"><span>Jola</span></label>
       </div>
       <label class="speed">Tempo <input id="speed" type="range" min="0.7" max="1.4" step="0.05" value="1"><output id="speed-value">1.00</output></label>
       <button id="speak" disabled>Czytaj</button>
@@ -129,8 +142,8 @@ Iż Polacy nie gęsi, iż swój język mają.</textarea>
     <div><b>4,5 mln</b><span>parametrów w modelu, z generatorem fali</span></div>
     <div><b>21–22 MB</b><span>plik modelu (ONNX, float32)</span></div>
     <div><b>24 kHz</b><span>dźwięk mono</span></div>
-    <div><b>3 głosy</b><span>dwa syntetyczne (V1) i lektor MC Speech (V2)</span></div>
-    <div><b>18 h / 21 h</b><span>mowy do treningu: syntetycznej (V1), lektora (V2)</span></div>
+    <div><b>13 głosów</b><span>dwa syntetyczne (V1), lektor MC Speech (V2) i dziesięć z Common Voice (V2)</span></div>
+    <div><b>18 h / 21 h / 8 h</b><span>mowy do treningu: syntetycznej (V1), lektora (V2), głosów z Common Voice</span></div>
     <div><b>Apache-2.0</b><span>wagi V2 i kod (wagi V1: CC-BY-NC 4.0)</span></div>
   </section>
 
@@ -139,11 +152,12 @@ Iż Polacy nie gęsi, iż swój język mają.</textarea>
     <a href="https://huggingface.co/Damaon/slyszeglosy-v2" rel="noreferrer">Wagi V2 na Hugging Face</a>
     <a href="https://huggingface.co/Damaon/slyszeglosy" rel="noreferrer">Wagi V1 na Hugging Face</a>
     <a href="https://huggingface.co/datasets/czyzi0/the-mc-speech-dataset" rel="noreferrer">Głos V2: MC Speech</a>
+    <a href="https://commonvoice.mozilla.org/pl" rel="noreferrer">Głosy V2: Mozilla Common Voice</a>
     <a href="https://github.com/n4ze3m/tiny-voca" rel="noreferrer">Inspiracja: tiny-voca</a>
     <a href="https://huggingface.co/k2-fsa/OmniVoice" rel="noreferrer">Nauczyciel V1: OmniVoice</a>
-    <p>Pierwsza wizyta pobiera ok. 30 MB: model V1 i środowisko Pythona dla fonetyzera. Głos V2 dociąga kolejne
-       22 MB, gdy wybierzesz go pierwszy raz. Tylko po polsku. Obce nazwy i nietypowa pisownia bywają czytane źle.
-       Głosy V1 tylko do użytku niekomercyjnego (CC-BY-NC 4.0), V2 na licencji Apache-2.0, także komercyjnie.</p>
+    <p>Pierwsza wizyta pobiera ok. 30 MB: model V1 i środowisko Pythona dla fonetyzera. Lektor V2 i głosy z Common Voice
+       dociągają po 22 MB, gdy wybierzesz je pierwszy raz. Tylko po polsku. Obce nazwy i nietypowa pisownia bywają czytane źle.
+       Głosy V1 tylko do użytku niekomercyjnego (CC-BY-NC 4.0), V2 (lektor i głosy z Common Voice) na licencji Apache-2.0, także komercyjnie.</p>
   </footer>
 </main>
 

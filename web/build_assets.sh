@@ -1,22 +1,25 @@
 #!/usr/bin/env bash
 # Build the files the demo serves into public/assets (they are not stored in git).
 #
-#   bash build_assets.sh /path/to/v1.onnx /path/to/v2.onnx
+#   bash build_assets.sh /path/to/v1.onnx /path/to/v2.onnx /path/to/v2-glosy.onnx
 #
-# Copies the two ONNX models (exported with `python -m tiny_voca.export`) as
-# model.onnx (V1) and model-v2.onnx (V2), and writes config.json / config-v2.json
-# from the metadata next to each. Zips the phonemizer for Pyodide: the wymowa
+# Copies the three ONNX models (exported with `python -m tiny_voca.export`) as
+# model.onnx (V1), model-v2.onnx (V2, the reader) and model-v2-glosy.onnx (V2 with
+# ten Common Voice voices), and writes config.json / config-v2.json /
+# config-v2-glosy.json from the metadata next to each. Zips the phonemizer for Pyodide: the wymowa
 # package and tiny_voca/text.py as slyszeglosy_text.py, so the browser makes
-# exactly the tokens the models were trained on. Both models must use the same
+# exactly the tokens the models were trained on. All models must use the same
 # symbols, since they share the one phonemizer.
 set -euo pipefail
 cd "$(dirname "$0")"
 V1="${1:?path to the V1 model.onnx (its .json metadata must sit next to it)}"
 V2="${2:?path to the V2 model.onnx (its .json metadata must sit next to it)}"
+V2G="${3:?path to the V2 voices model.onnx (its .json metadata must sit next to it)}"
 mkdir -p public/assets
 cp "$V1" public/assets/model.onnx
 cp "$V2" public/assets/model-v2.onnx
-python3 - "${V1%.onnx}.json" public/assets/config.json "${V2%.onnx}.json" public/assets/config-v2.json <<'PY'
+cp "$V2G" public/assets/model-v2-glosy.onnx
+python3 - "${V1%.onnx}.json" public/assets/config.json "${V2%.onnx}.json" public/assets/config-v2.json "${V2G%.onnx}.json" public/assets/config-v2-glosy.json <<'PY'
 import json, sys
 metas = []
 for source, target in zip(sys.argv[1::2], sys.argv[2::2]):
@@ -25,7 +28,7 @@ for source, target in zip(sys.argv[1::2], sys.argv[2::2]):
     open(target, "w", encoding="utf-8").write(json.dumps(meta, ensure_ascii=False, indent=1) + "\n")
     metas.append(meta)
 if any(meta["symbols"] != metas[0]["symbols"] for meta in metas):
-    sys.exit("the models use different symbols: one phonemizer cannot serve both")
+    sys.exit("the models use different symbols: one phonemizer cannot serve them all")
 PY
 python3 - <<'PY'
 import pathlib, zipfile
